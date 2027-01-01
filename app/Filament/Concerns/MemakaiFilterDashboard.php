@@ -14,12 +14,28 @@ trait MemakaiFilterDashboard
 
     protected function dari(): Carbon
     {
-        return Carbon::parse($this->filters['dari'] ?? now()->startOfMonth())->startOfDay();
+        $tanggal = match ($this->filters['periode'] ?? '30_hari') {
+            'hari_ini' => now(),
+            '7_hari' => now()->subDays(6),
+            'bulan_ini' => now()->startOfMonth(),
+            'semua' => Order::min('created_at') ?? now(),
+            'pilih' => $this->filters['dari'] ?? now()->subDays(29),
+            default => now()->subDays(29),
+        };
+
+        return Carbon::parse($tanggal)->startOfDay();
     }
 
     protected function sampai(): Carbon
     {
-        return Carbon::parse($this->filters['sampai'] ?? now())->endOfDay();
+        $pilih = ($this->filters['periode'] ?? null) === 'pilih';
+
+        return Carbon::parse(($pilih ? $this->filters['sampai'] ?? null : null) ?? now())->endOfDay();
+    }
+
+    protected function keteranganPeriode(): string
+    {
+        return $this->dari()->format('d/m/Y') . ' sampai ' . $this->sampai()->format('d/m/Y');
     }
 
     /** Terapkan rentang tanggal dan mitra ke query apa pun yang memakai tabel `orders`. */

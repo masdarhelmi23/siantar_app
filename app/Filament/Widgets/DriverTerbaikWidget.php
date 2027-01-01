@@ -12,7 +12,7 @@ class DriverTerbaikWidget extends BaseWidget
 {
     use MemakaiFilterDashboard;
 
-    protected static ?string $heading = '5 driver teraktif';
+    protected static ?string $heading = '5 driver paling banyak mengantar';
 
     public function table(Table $table): Table
     {
@@ -34,6 +34,7 @@ class DriverTerbaikWidget extends BaseWidget
                 TextColumn::make('km')->label('Total jarak')->numeric(decimalPlaces: 1)->suffix(' km'),
                 TextColumn::make('avg_rating')->label('Rating')->numeric(decimalPlaces: 1)->placeholder('-'),
             ])
+            ->emptyStateHeading('Belum ada pesanan selesai pada periode ini')
             ->paginated(false);
     }
 }

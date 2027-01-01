@@ -10,8 +10,13 @@ class StatusPesananChart extends ChartWidget
 {
     use MemakaiFilterDashboard;
 
-    protected ?string $heading = 'Komposisi status pesanan';
+    protected ?string $heading = 'Status pesanan';
     protected ?string $maxHeight = '260px';
+
+    public function getDescription(): ?string
+    {
+        return 'Berapa pesanan yang selesai, diproses, atau batal.';
+    }
 
     protected function getType(): string
     {
@@ -32,5 +37,10 @@ class StatusPesananChart extends ChartWidget
         }
 
         return ['labels' => $label, 'datasets' => [['data' => $data, 'backgroundColor' => $bg]]];
+    }
+
+    protected function getOptions(): array
+    {
+        return ['scales' => ['x' => ['display' => false], 'y' => ['display' => false]], 'plugins' => ['legend' => ['position' => 'bottom']]];
     }
 }

@@ -10,8 +10,13 @@ class MetodePembayaranChart extends ChartWidget
 {
     use MemakaiFilterDashboard;
 
-    protected ?string $heading = 'Pembayaran lunas per metode (Rp)';
+    protected ?string $heading = 'Cara pelanggan membayar (Rp)';
     protected ?string $maxHeight = '260px';
+
+    public function getDescription(): ?string
+    {
+        return 'Hanya pembayaran yang sudah lunas.';
+    }
 
     protected function getType(): string
     {
@@ -33,7 +38,12 @@ class MetodePembayaranChart extends ChartWidget
 
         return ['labels' => $label, 'datasets' => [[
             'data' => $data,
-            'backgroundColor' => ['#16a34a', '#eab308', '#3b82f6', '#a855f7', '#f97316'],
+            'backgroundColor' => ['#16a34a', '#eab308', '#3b82f6', '#a855f7', '#f97316', '#14b8a6', '#ec4899', '#64748b'],
         ]]];
+    }
+
+    protected function getOptions(): array
+    {
+        return ['scales' => ['x' => ['display' => false], 'y' => ['display' => false]], 'plugins' => ['legend' => ['position' => 'bottom']]];
     }
 }

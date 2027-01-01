@@ -12,7 +12,7 @@ class MenuTerlarisWidget extends BaseWidget
 {
     use MemakaiFilterDashboard;
 
-    protected static ?string $heading = '5 menu terlaris';
+    protected static ?string $heading = '5 menu paling laku';
 
     public function table(Table $table): Table
     {
@@ -47,6 +47,7 @@ class MenuTerlarisWidget extends BaseWidget
                     ->label('Omzet')
                     ->money('IDR', locale: 'id'),
             ])
+            ->emptyStateHeading('Belum ada pesanan selesai pada periode ini')
             ->paginated(false);
     }
 }

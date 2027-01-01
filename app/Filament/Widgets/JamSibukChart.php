@@ -9,9 +9,14 @@ class JamSibukChart extends ChartWidget
 {
     use MemakaiFilterDashboard;
 
-    protected ?string $heading = 'Jam tersibuk (jumlah pesanan per jam)';
+    protected ?string $heading = 'Jam paling ramai';
     protected ?string $maxHeight = '260px';
     protected int|string|array $columnSpan = 'full';
+
+    public function getDescription(): ?string
+    {
+        return 'Jumlah pesanan menurut jam masuknya.';
+    }
 
     protected function getType(): string
     {

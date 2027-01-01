@@ -26,13 +26,38 @@ class StatistikWidget extends BaseWidget
 
         return [
             Stat::make('Total pesanan', $semua)
-                ->description("$jmlSelesai selesai · $batal batal · $tanpaDriver menunggu driver")->color('primary'),
-            Stat::make('Omzet (pesanan selesai)', $this->rp($omzet))->description('Makanan + ongkir')->color('success'),
-            Stat::make('Pendapatan ongkir', $this->rp($ongkir))->color('success'),
-            Stat::make('Rata-rata nilai pesanan', $this->rp($jmlSelesai ? $omzet / $jmlSelesai : 0)),
-            Stat::make('Tingkat penyelesaian', ($semua ? round($jmlSelesai / $semua * 100, 1) : 0) . '%')
-                ->description('Pesanan selesai dari seluruh pesanan'),
-            Stat::make('Rating driver rata-rata', $rating ? number_format($rating, 1) . ' / 5' : '-')->color('warning'),
+                ->description($tanpaDriver ? "$tanpaDriver masih menunggu driver" : 'Semua pesanan yang masuk')
+                ->descriptionIcon('heroicon-m-shopping-bag')->color('primary'),
+            Stat::make('Pesanan selesai', $jmlSelesai)
+                ->description(($semua ? round($jmlSelesai / $semua * 100) : 0) . '% dari total pesanan')
+                ->descriptionIcon('heroicon-m-check-circle')->color('success'),
+            Stat::make('Pesanan batal', $batal)
+                ->description(($semua ? round($batal / $semua * 100) : 0) . '% dari total pesanan')
+                ->descriptionIcon('heroicon-m-x-circle')->color('danger'),
+            Stat::make('Total penjualan', $this->rp($omzet))
+                ->description('Makanan + ongkir dari pesanan selesai')
+                ->descriptionIcon('heroicon-m-banknotes')->color('success'),
+            Stat::make('Pendapatan ongkir', $this->rp($ongkir))
+                ->description('Rata-rata belanja ' . $this->rp($jmlSelesai ? $omzet / $jmlSelesai : 0) . ' per pesanan')
+                ->descriptionIcon('heroicon-m-truck'),
+            Stat::make('Rating driver', $rating ? number_format($rating, 1) . ' / 5' : 'Belum ada')
+                ->description('Rata-rata penilaian pelanggan')
+                ->descriptionIcon('heroicon-m-star')->color('warning'),
         ];
+    }
+
+    protected function getHeading(): ?string
+    {
+        return 'Ringkasan';
+    }
+
+    protected function getDescription(): ?string
+    {
+        return 'Pesanan makanan, ' . $this->keteranganPeriode();
+    }
+
+    protected function getColumns(): int
+    {
+        return 3;
     }
 }

@@ -12,7 +12,7 @@ class MitraTerlarisWidget extends BaseWidget
 {
     use MemakaiFilterDashboard;
 
-    protected static ?string $heading = '5 mitra terlaris';
+    protected static ?string $heading = '5 mitra dengan penjualan terbesar';
     protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
@@ -67,6 +67,7 @@ class MitraTerlarisWidget extends BaseWidget
                     )
                     ->money('IDR', locale: 'id'),
             ])
+            ->emptyStateHeading('Belum ada pesanan selesai pada periode ini')
             ->paginated(false);
     }
 }
